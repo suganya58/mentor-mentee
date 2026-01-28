@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mentor–Mentee Management</title>
+  <link rel="stylesheet" href="style.css">
+
+  <script>
+    const user = JSON.parse(localStorage.getItem("user"));
+    if (!user) window.location.href = "login.html";
+  </script>
+</head>
+
+<body>
+<header>
+  Mentor–Mentee Management System
+  <button class="btn logout-btn" onclick="logout()">Logout</button>
+</header>
+
+<div class="container">
+  <div class="sidebar">
+    <button onclick="showSection('dashboard')">Dashboard</button>
+    <button onclick="showSection('mentors')">Mentors</button>
+    <button onclick="showSection('mentees')">Mentees</button>
+    <button onclick="showSection('assign')">Assign</button>
+  </div>
+
+  <div class="content">
+
+    <div id="dashboard" class="card">
+      <h2>Dashboard</h2>
+      <p>Total Mentors: <b id="mentorCount"></b></p>
+      <p>Total Mentees: <b id="menteeCount"></b></p>
+      <p>Total Assignments: <b id="assignCount"></b></p>
+    </div>
+
+    <div id="mentors" class="card hidden">
+      <h2>Mentors</h2>
+      <input id="mentorName" placeholder="Mentor Name">
+      <input id="mentorSkill" placeholder="Expertise">
+      <button class="btn" onclick="addMentor()">Save</button>
+
+      <input placeholder="Search mentor" onkeyup="searchMentors(this.value)">
+
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Skill</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="mentorTable"></tbody>
+      </table>
+    </div>
+
+    <div id="mentees" class="card hidden">
+      <h2>Mentees</h2>
+      <input id="menteeName" placeholder="Mentee Name">
+      <input id="menteeDept" placeholder="Department">
+      <button class="btn" onclick="addMentee()">Save</button>
+
+      <input placeholder="Search mentee" onkeyup="searchMentees(this.value)">
+
+      <table>
+        <thead>
+          <tr><th>Name</th><th>Department</th><th>Actions</th></tr>
+        </thead>
+        <tbody id="menteeTable"></tbody>
+      </table>
+    </div>
+
+    <div id="assign" class="card hidden">
+      <h2>Assign Mentor</h2>
+      <select id="mentorSelect"></select>
+      <select id="menteeSelect"></select>
+      <button class="btn" onclick="assignMentor()">Assign</button>
+      <ul id="assignmentList"></ul>
+    </div>
+
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
